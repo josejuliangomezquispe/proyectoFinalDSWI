@@ -1,0 +1,80 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - ProyectoTecnologia</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/ProyectoTecnologia.styles.css" asp-append-version="true" />
+    <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+    <header id="mainNavigation">
+        <nav role="navigation">
+            <div class="py-3 text-center border-bottom">
+                <img src="https://cct-inc.com/wp-content/uploads/logo-cct-home-slide385px.png" alt="" class="invert" style="width: 100px; filter: brightness(0);">
+            </div>
+        </nav>
+        <div class="navbar-expand-md">
+            <div class="navbar-dark text-center my-2">
+                <button class="navbar-toggler w-75" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span> <span class="align-middle">Menu</span>
+                </button>
+            </div>
+            <div class="text-center mt-3 collapse navbar-collapse" id="navbarNavDropdown">
+                <ul class="navbar-nav mx-auto ">
+                    <li class="nav-item">
+                        <a style="color:black" class="nav-link active" aria-current="page" href="../">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="Celular" asp-action="ListadoCelular">Celular</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="Televisor" asp-action="ListadoTelevisor">Television</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="Computadora" asp-action="ListadoComputadora">Computadora</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="Marca" asp-action="ListadoMarca">Marcas</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="Proveedor" asp-action="ListadoProveedor">Proveedores</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </header>
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="w-100 py-4 flex-shrink-0" style="background: #212529;">
+        <div class="container py-4">
+            <div class="row gy-4 gx-5">
+                <div class="col-lg-4 col-md-6">
+                    <h5 class="h1 text-white">Almacen</h5>
+                    <p class="small text-muted">Proyecto del curso del curso de Desarrollo de Servicios Web.</p>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h5 class="text-white mb-3">Siguenos</h5>
+                    <ul class="list-unstyled text-muted">
+                        <li><a href="#">Faceboook</a></li>
+                        <li><a href="#">Instagram</a></li>
+                        <li><a href="#">Youtube</a></li>
+                        <li><a href="#">TikTok</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

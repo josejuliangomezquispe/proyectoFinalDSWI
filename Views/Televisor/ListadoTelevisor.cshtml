@@ -1,0 +1,109 @@
+﻿@model IEnumerable<ProyectoTecnologia.Models.Televisor>
+
+@{
+    ViewData["Title"] = "ListadoTelevisor";
+}
+
+<h1 style="text-align:center">ListadoTelevisor</h1>
+
+<p style="text-align:center">
+    <a asp-action="Registrar" class="btn btn-primary">Nuevo Producto</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                Id Televisor
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Nombre)
+            </th>
+            <th>
+                Descripcion
+            </th>
+            <th>
+                Marca
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Precio)
+            </th>
+            <th>
+                Proveedor
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Stock)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Color)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Idtel)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Nombre)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Descr)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Nombremar)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Precio)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Nombreprov)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Stock)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Color)
+            </td>
+                <td>
+                    @Html.ActionLink("Editar", "Edit", new { id = item.Idtel }, new { @class = "btn btn-primary", @role = "button" }) |
+                    @Html.ActionLink("Eliminar", "Delete", new { id = item.Idtel }, new { @class = "btn btn-danger", @role = "button", @id = "eliminar" })
+                </td>
+        </tr>
+}
+    </tbody>
+</table>
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            $("tr #eliminar").click(function (y) {
+                y.preventDefault();
+                Swal.fire({
+                    title: "Eliminar Registro?",
+                    text: "Usted desea eliminar el registro!",
+                    icon: "warning",
+                    showCancelButton: true,
+                    confirmButtonColor: "#3085d6",
+                    cancelButtonColor: "#d33",
+                    confirmButtonText: "Eliminar",
+                    cancelButtonText: "Cancelar"
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        var url = $(this).attr("href");
+                        $.ajax({
+                            url: url,
+                            async: true,
+                            success: function (r) {
+                                console.log(r);
+                                setTimeout(function () {
+                                    parent.location = "ListadoTelevisor";
+                                }, 1000);
+                            }
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+}

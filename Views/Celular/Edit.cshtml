@@ -1,0 +1,85 @@
+﻿@model ProyectoTecnologia.Models.Celular
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1 style="text-align:center">Editar</h1>
+
+<h4 style="text-align:center">Celular</h4>
+<hr />
+<div class="row justify-content-center">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group" style="display:none;">
+                <label asp-for="Idcel" class="control-label"></label>
+                <input asp-for="Idcel" class="form-control" />
+                <span asp-validation-for="Idcel" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Nombre" class="control-label"></label>
+                <input asp-for="Nombre" class="form-control" />
+                <span asp-validation-for="Nombre" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Descr" class="control-label">Descripcion</label>
+                <input asp-for="Descr" class="form-control" />
+                <span asp-validation-for="Descr" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Idmar" class="control-label">Marca</label>
+                <select asp-for="Idmar" class="form-control">
+                    <option value="0">Selecciona una marca</option>
+                    <option value="1">Samsung - Corea del Sur</option>
+                    <option value="2">Apple - Estados Unidos</option>
+                    <option value="3">Sony - Japón</option>
+                    <option value="4">LG - Corea del Sur</option>
+                    <option value="5">Huawei - China</option>
+                </select>
+                <span asp-validation-for="Idmar" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Precio" class="control-label"></label>
+                <input asp-for="Precio" class="form-control" />
+                <span asp-validation-for="Precio" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Idprv" class="control-label">Proveedor</label>
+                <select asp-for="Idprv" class="form-control">
+                    <option value="0">Selecciona un proveedor</option>
+                    <option value="1">Distribuidora XYZ</option>
+                    <option value="2">ElectroMundo</option>
+                    <option value="3">TechnoShop</option>
+                    <option value="4">GadgetZone</option>
+                    <option value="5">ElectronicaPlus</option>
+                    <option value="6">TechnoMart</option>
+                    <option value="7">ElectroWorld</option>
+                </select>
+                <span asp-validation-for="Idprv" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Stock" class="control-label"></label>
+                <input asp-for="Stock" class="form-control" />
+                <span asp-validation-for="Stock" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Color" class="control-label"></label>
+                <input asp-for="Color" class="form-control" />
+                <span asp-validation-for="Color" class="text-danger"></span>
+            </div>
+            <br />
+            <div class="form-group">
+                <input type="submit" value="Actualizar" class="btn btn-primary" />
+                <a asp-action="ListadoCelular" class="btn btn-warning">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script src="@Url.Content("~/js/ValidarDecimal.js")"></script>
+}

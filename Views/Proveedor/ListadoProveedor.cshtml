@@ -1,0 +1,33 @@
+﻿@model IEnumerable<ProyectoTecnologia.Models.Proveedor>
+
+@{
+    ViewData["Title"] = "ListadoProveedor";
+}
+
+<h1>ListadoProveedor</h1>
+<div class="row justify-content-center">
+<table class="table" style="max-width:20%">
+    <thead>
+        <tr>
+            <th>
+                Id Proveedor
+            </th>
+            <th>
+                Nombre
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Idprv)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Nombreprov)
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
+</div>
